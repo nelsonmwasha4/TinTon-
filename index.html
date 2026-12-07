@@ -6,54 +6,58 @@
 <title>TinTon-Chat | Market, Chat & Live Tanzania</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#ffffff;color:#111}
-header{background:#000000;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:4px solid #00A651}
-.logo{font-weight:900;font-size:22px} .logo span{color:#00C853}
+body{background:#ffffff;color:#000000}
+header{background:#ffffff;color:#000;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:3px solid #00A651}
+.logo{font-weight:900;font-size:22px;color:#000} .logo span{color:#00A651}
 nav{display:flex;gap:8px;flex-wrap:wrap}
 nav button,nav a{border:0;background:#00A651;color:#fff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
-.hero{background:#00A651;color:#fff;padding:36px 16px;text-align:center}
-.hero h1{font-size:32px;line-height:1.1} .hero p{margin:14px 0}
-.btn{background:#000;color:#fff;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
-.btn-green{background:#00A651;color:#fff;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
-.section{max-width:1000px;margin:16px auto;padding:0 12px}
-.card{background:#fff;border:2px solid #000;border-radius:16px;padding:16px;margin-bottom:14px}
-.ad{background:#000;color:#fff;border-radius:12px;padding:14px;text-align:center;margin:14px 0}
-.ad b{color:#00FF88}
+.hero{background:#ffffff;color:#000;padding:36px 16px;text-align:center;border-bottom:2px solid #00A651}
+.hero h1{font-size:32px;color:#000} .hero h1 span{color:#00A651} .hero p{margin:14px 0;color:#000}
+.btn{background:#00A651;color:#fff;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
+.section{max-width:1000px;margin:16px auto;padding:0 12px;background:#fff}
+.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:16px;margin-bottom:14px}
+.card h2,.card h3,.card p,.card b,.card small{color:#000}
+.ad{background:#fff;border:2px solid #00A651;border-radius:12px;padding:14px;text-align:center;margin:14px 0;color:#000}
+.ad b{color:#00A651}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.filters input,.filters select,.form input,.form select,.form textarea{padding:11px;border:2px solid #000;border-radius:10px;width:100%;font-size:14px;background:#fff}
+.filters input,.filters select,.form input,.form select,.form textarea{padding:11px;border:1px solid #000;border-radius:10px;width:100%;font-size:14px;background:#fff;color:#000}
 .filters input{flex:2;min-width:160px} .filters select{flex:1;min-width:120px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
-.product{background:#fff;border:2px solid #000;border-radius:16px;overflow:hidden}
+.product{background:#fff;border:1px solid #ddd;border-radius:16px;overflow:hidden}
 .product img{width:100%;height:180px;object-fit:cover;background:#eee}
 .product div{padding:12px}
+.product b{color:#000}
 .price{color:#00A651;font-weight:900;font-size:18px}
 .badge{display:inline-block;background:#E8FFF0;color:#008000;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid #00A651}
 .badge.no{background:#fff;color:#000;border:1px solid #000}
 .buy{width:100%;margin-top:10px;background:#00A651;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;cursor:pointer}
 .form{display:grid;gap:10px}
-.upload-box{border:2px dashed #00A651;border-radius:12px;padding:16px;text-align:center;background:#F0FFF5;cursor:pointer}
+.form label,.form h3{color:#000}
+.upload-box{border:2px dashed #00A651;border-radius:12px;padding:16px;text-align:center;background:#fff;cursor:pointer;color:#000}
+.upload-box b{color:#00A651}
 .upload-box img{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px;display:none}
-.live-box{background:#000;color:#fff;border-radius:16px;padding:16px;text-align:center;border:3px solid #00A651}
-footer{background:#000;color:#fff;text-align:center;padding:20px;margin-top:20px}
-h2{color:#000} h2 span{color:#00A651}
+.live-box{background:#fff;color:#000;border-radius:16px;padding:16px;text-align:center;border:2px solid #00A651}
+.live-box h3,.live-box p{color:#000}
+footer{background:#fff;color:#000;text-align:center;padding:20px;margin-top:20px;border-top:3px solid #00A651}
+footer b{color:#00A651}
 </style>
 </head>
 <body>
 <header><div class="logo">TinTon<span>-Chat</span></div>
 <nav><button onclick="setLang('sw')">Kiswahili</button><button onclick="setLang('en')">English</button><a href="#market">Market</a><a href="#live">Live</a><a href="#post">Post Bidhaa</a></nav></header>
-<div class="hero"><h1 id="heroTitle">Soko, Chat na Live - Sehemu Moja!</h1><p id="heroSub">Nunua na uuze Tanzania nzima. Chat na muuzaji, angalia Live na ununue papo hapo.</p>
+<div class="hero"><h1>Soko, Chat na Live - <span>Sehemu Moja!</span></h1><p id="heroSub">Nunua na uuze Tanzania nzima. Chat na muuzaji, angalia Live na ununue papo hapo.</p>
 <input id="phoneInput" placeholder="Weka namba yako - 07XX XXX XXX" style="padding:13px;border:2px solid #000;border-radius:30px;width:100%;max-width:320px;margin-bottom:10px"><br>
 <button class="btn" onclick="join()">👉 JOIN TINTON - JIUNGE SASA</button></div>
 <div class="section">
-<div class="ad"><b>📢 TANGAZA BIASHARA YAKO HAPA</b><br>Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki<br><button class="btn-green" style="padding:8px 14px;margin-top:8px" onclick="alert('Wasiliana: 07XX XXX XXX ili kutangaza')">Tangaza Sasa</button></div>
-<div class="card" id="market"><h2>🛍️ TinTon <span>Market</span></h2>
+<div class="ad"><b>📢 TANGAZA BIASHARA YAKO HAPA</b><br>Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki<br><button class="btn" style="padding:8px 14px;margin-top:8px" onclick="alert('Wasiliana: 07XX XXX XXX ili kutangaza')">Tangaza Sasa</button></div>
+<div class="card" id="market"><h2>🛍️ TinTon Market</h2>
 <div class="filters">
 <input id="searchInput" placeholder="Tafuta bidhaa... mfano: Simu, Viatu" oninput="render()">
 <select id="catFilter" onchange="render()"><option value="">Aina Zote</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
 <select id="locFilter" onchange="render()"><option value="">Mkoa Wote</option><option>Dar es Salaam</option><option>Arusha</option><option>Mwanza</option><option>Moshi</option><option>Dodoma</option><option>Mbeya</option></select>
 <select id="delFilter" onchange="render()"><option value="">Delivery Yote</option><option value="Ndiyo">Delivery Ndiyo</option><option value="Hapana">Delivery Hapana</option></select>
 </div><div class="grid" id="productGrid"></div></div>
-<div class="card" id="post"><h2>➕ Post Bidhaa Yako - <span>Chagua Picha Kutoka Gallery</span></h2>
+<div class="card" id="post"><h2>➕ Post Bidhaa Yako - Chagua Picha Kutoka Gallery</h2>
 <form class="form" onsubmit="addProduct(event)">
 <input id="pName" placeholder="Jina la Bidhaa * - mfano: iPhone 11" required>
 <input id="pPrice" type="number" placeholder="Bei TSh * - mfano: 450000" required>
@@ -63,17 +67,17 @@ h2{color:#000} h2 span{color:#00A651}
 <input id="pPhone" placeholder="Namba ya WhatsApp - 0755123456" required>
 <label class="upload-box">📸 <b>BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY</b><br><small>Picha itaonekana hapa chini kabla hujapost</small><br>
 <input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewImage(event)">
-<img id="previewImg"><div id="previewText" style="font-size:12px;color:#666"></div></label>
+<img id="previewImg"><div id="previewText" style="font-size:12px;color:#000"></div></label>
 <textarea id="pDesc" placeholder="Maelezo kidogo..."></textarea>
-<button class="btn-green" type="submit">Post Bidhaa Sasa →</button>
+<button class="btn" type="submit">Post Bidhaa Sasa →</button>
 </form></div>
-<div class="card" id="live"><h2>🔴 TinTon <span>Live</span></h2>
+<div class="card" id="live"><h2>🔴 TinTon Live</h2>
 <div class="live-box"><span style="color:#ff0000;font-weight:900">● LIVE</span>
 <h3 style="margin:10px 0">Mama Ntilie Live - Vitenge Vipya!</h3>
-<div id="livePreview" style="background:#222;padding:20px;border-radius:12px;margin:12px 0">▶️ LIVE VIDEO HAPA<br><span style="font-size:12px">Watazamaji: 1,234</span><br><img id="liveImg" style="max-width:100%;border-radius:10px;margin-top:10px;display:none"></div>
+<div id="livePreview" style="background:#f2f2f2;padding:20px;border-radius:12px;margin:12px 0;color:#000">▶️ LIVE VIDEO HAPA<br><span style="font-size:12px">Watazamaji: 1,234</span><br><img id="liveImg" style="max-width:100%;border-radius:10px;margin-top:10px;display:none"></div>
 <p><b>Bidhaa kwenye Live:</b> Kitenge - TSh 25,000</p>
-<button class="btn-green" onclick="alert('Umenunua! Muuzaji atakutumia WhatsApp')">🛒 NUNUA SASA</button>
-<br><br><input placeholder="Andika comment kwenye Live..." style="padding:10px;border-radius:20px;border:0;width:80%"><button style="padding:10px;border:0;border-radius:20px;background:#00A651;color:#fff">Tuma</button>
+<button class="btn" onclick="alert('Umenunua! Muuzaji atakutumia WhatsApp')">🛒 NUNUA SASA</button>
+<br><br><input placeholder="Andika comment kwenye Live..." style="padding:10px;border-radius:20px;border:1px solid #000;width:80%"><button style="padding:10px;border:0;border-radius:20px;background:#00A651;color:#fff">Tuma</button>
 </div>
 <div style="margin-top:14px" class="form">
 <h3>🎥 Anza Live Yako / Post Picha ya Live</h3>
@@ -81,9 +85,9 @@ h2{color:#000} h2 span{color:#00A651}
 <input id="liveTitle" placeholder="Jina la Live yako - mfano: Vitenge Vipya Leo!">
 <button class="btn" onclick="startLive()">Anza Live Sasa 🔴</button>
 </div></div>
-<div class="card"><h2>💬 Chat</h2><p>Baada ya kujiunga, unaweza kuchat na muuzaji yeyote.</p><button class="btn-green" onclick="join()">Anza Kuchat</button></div>
+<div class="card"><h2>💬 Chat</h2><p>Baada ya kujiunga, unaweza kuchat na muuzaji yeyote.</p><button class="btn" onclick="join()">Anza Kuchat</button></div>
 </div>
-<footer>© 2026 TinTon-Chat Tanzania • Market • Chat • Live • Green • White • Black 🇹🇿</footer>
+<footer>© 2026 <b>TinTon-Chat</b> Tanzania • Market • Chat • Live 🇹🇿</footer>
 <script>
 let tempImg="https://via.placeholder.com/400x300?text=TinTon";
 let products=[
@@ -93,7 +97,7 @@ let products=[
 ];
 function previewImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){tempImg=r.result; let im=document.getElementById('previewImg'); im.src=tempImg; im.style.display='block'; document.getElementById('previewText').innerText='✅ Picha imechaguliwa! Sasa bonyeza Post Bidhaa';}; r.readAsDataURL(f);}
 function previewLive(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){let im=document.getElementById('liveImg'); im.src=r.result; im.style.display='block';}; r.readAsDataURL(f);}
-function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let d=document.getElementById('delFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)&&(!d||p.del===d)); document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="product"><img src="${p.img}"><div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small>📍 ${p.loc} • ${p.cat}</small><br><span class="badge ${p.del==='Ndiyo'?'':'no'}">🚚 Delivery: ${p.del}</span><br><small>${p.desc||''}</small><button class="buy" onclick="window.open('https://wa.me/255${p.phone.substring(1)}?text=Nataka%20${encodeURIComponent(p.name)}','_blank')">💬 Nunua Kupitia WhatsApp</button></div></div>`).join('')||'<p>Hakuna bidhaa.</p>';}
+function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let d=document.getElementById('delFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)&&(!d||p.del===d)); document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="product"><img src="${p.img}"><div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small style="color:#000">📍 ${p.loc} • ${p.cat}</small><br><span class="badge ${p.del==='Ndiyo'?'':'no'}">🚚 Delivery: ${p.del}</span><br><small style="color:#000">${p.desc||''}</small><button class="buy" onclick="window.open('https://wa.me/255${p.phone.substring(1)}?text=Nataka%20${encodeURIComponent(p.name)}','_blank')">💬 Nunua Kupitia WhatsApp</button></div></div>`).join('')||'<p style="color:#000">Hakuna bidhaa.</p>';}
 function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,del:document.getElementById('pDel').value,phone:document.getElementById('pPhone').value,img:tempImg,desc:document.getElementById('pDesc').value}; products.unshift(p); try{localStorage.setItem('tinton_products',JSON.stringify(products))}catch(err){} render(); alert('Hongera! Bidhaa yako na picha imewekwa kwenye Market!'); e.target.reset(); document.getElementById('previewImg').style.display='none'; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
 function startLive(){let t=document.getElementById('liveTitle').value||'Live Mpya!'; alert('🔴 Live yako "'+t+'" imeanza! Watu wanaweza kuiona sasa na kununua.');}
 function join(){let ph=document.getElementById('phoneInput').value; if(!ph){alert('Weka namba yako kwanza');return} alert('Karibu TinTon! Namba '+ph+' imehifadhiwa.');}

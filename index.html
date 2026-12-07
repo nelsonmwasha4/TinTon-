@@ -72,4 +72,67 @@ footer{background:#fff;color:#000;text-align:center;padding:20px;margin-top:20px
 <form class="form" onsubmit="addProduct(event)">
 <input id="pName" placeholder="Jina la Bidhaa * - mfano: iPhone 11" required>
 <input id="pPrice" type="number" placeholder="Bei TSh * - mfano: 450000" required>
-<select id="pCat" required><option value="">Chagua Aina</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option>
+<select id="pCat" required><option value="">Chagua Aina</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
+<input id="pLoc" placeholder="Inapatikana Wapi? * - mfano: Kariakoo, Dar" required>
+<select id="pDel"><option value="Ndiyo">Delivery: Ndiyo</option><option value="Hapana">Delivery: Hapana</option></select>
+<input id="pPhone" placeholder="Namba ya WhatsApp - 0755123456" required>
+<label class="upload-box">📸 <b>BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY</b><br><small>Picha itaonekana hapa chini kabla hujapost</small><br>
+<input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewImage(event)">
+<img id="previewImg"><div id="previewText" style="font-size:12px;color:#000"></div></label>
+<textarea id="pDesc" placeholder="Maelezo kidogo..."></textarea>
+<button class="btn" type="submit">Post Bidhaa Sasa →</button>
+</form></div>
+<div class="card" id="chatSection"><h2>💬 TinTon Chat</h2><p>Bonyeza <b>Chat</b> kwenye bidhaa yoyote. Itafunguka kama WhatsApp - keyboard itafunguka, unaweza kuandika, kutuma picha na kupiga Video Call.</p><button class="btn" onclick="openChat('Muuzaji wa TinTon','Bidhaa')">Fungua TinTon Chat</button></div>
+</div>
+<footer>© 2026 <b>TinTon-Chat</b> Tanzania • Market • Chat 🇹🇿</footer>
+
+<div class="chat-modal" id="chatModal">
+<div class="chat-header">
+<button onclick="closeChat()">← Rudi</button>
+<img id="chatAvatar" src="https://via.placeholder.com/40" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+<div style="flex:1"><b>💬 TinTon Chat</b><br><small id="chatName">Muuzaji</small><br><small id="chatProduct">Bidhaa</small></div>
+<button onclick="videoCall()">📹 Video Call</button>
+<button onclick="voiceCall()">📞</button>
+</div>
+<div class="chat-body" id="chatBody"></div>
+<div class="chat-input">
+<label style="cursor:pointer;font-size:22px">📸<input type="file" id="chatFile" accept="image/*" style="display:none" onchange="sendImage(event)"></label>
+<input type="text" id="chatInput" placeholder="Andika ujumbe..." inputmode="text" enterkeyhint="send" autocomplete="off" onkeypress="if(event.key==='Enter') sendMsg()" onfocus="scrollChat()">
+<button onclick="sendMsg()">➤</button>
+</div>
+</div>
+
+<script>
+let tempImg="https://via.placeholder.com/400x300?text=TinTon";
+let products=[
+{name:"iPhone 11 128GB",price:450000,cat:"Simu / Phones",loc:"Dar es Salaam",del:"Ndiyo",phone:"0755123456",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500",desc:"Mpya, na charger"},
+{name:"Viatu vya Kike - Heels",price:35000,cat:"Viatu / Shoes",loc:"Arusha",del:"Ndiyo",phone:"0755123456",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500",desc:"Size 37-41"},
+{name:"Kitenge Original",price:25000,cat:"Nguo / Clothes",loc:"Moshi",del:"Hapana",phone:"0755123456",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500",desc:"Rangi zote zipo"}
+];
+function previewImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){tempImg=r.result; let im=document.getElementById('previewImg'); im.src=tempImg; im.style.display='block'; document.getElementById('previewText').innerText='✅ Picha imechaguliwa!';}; r.readAsDataURL(f);}
+function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let d=document.getElementById('delFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)&&(!d||p.del===d)); document.getElementById('productGrid').innerHTML=list.map((p,i)=>`<div class="product"><img src="${p.img}" onclick="openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}')"><div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small style="color:#000">📍 ${p.loc} • ${p.cat}</small><br><span class="badge ${p.del==='Ndiyo'?'':'no'}">🚚 Delivery: ${p.del}</span><br><small style="color:#000">${p.desc||''}</small><button class="chat-btn" onclick="openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji - TinTon Chat</button><button class="buy" onclick="window.open('https://wa.me/255${p.phone.substring(1)}?text=Nataka%20${encodeURIComponent(p.name)}','_blank')">💬 Nunua Kupitia WhatsApp</button></div></div>`).join('')||'<p style="color:#000">Hakuna bidhaa.</p>';}
+function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,del:document.getElementById('pDel').value,phone:document.getElementById('pPhone').value,img:tempImg,desc:document.getElementById('pDesc').value}; products.unshift(p); render(); alert('Hongera! Bidhaa yako imewekwa!'); e.target.reset(); document.getElementById('previewImg').style.display='none'; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function openChat(name,prod,img){
+document.getElementById('chatModal').style.display='flex';
+document.getElementById('chatName').innerText=name;
+document.getElementById('chatProduct').innerText=prod||'';
+if(img) document.getElementById('chatAvatar').src=img;
+let body=document.getElementById('chatBody');
+if(body.innerHTML===''){ body.innerHTML=`<div class="msg other">Habari! Karibu TinTon Chat. 😊<br>Umeulizia: <b>${prod}</b><br>Niambie unataka ukubwa gani / delivery wapi?</div>`; }
+// KEYBOARD INAFUNGUKA YENYEWE
+setTimeout(()=>{ let inp=document.getElementById('chatInput'); inp.focus(); inp.click(); body.scrollTop=body.scrollHeight; },300);
+}
+function closeChat(){document.getElementById('chatModal').style.display='none'; document.activeElement.blur();}
+function scrollChat(){ setTimeout(()=>{ let b=document.getElementById('chatBody'); b.scrollTop=b.scrollHeight; },200); }
+function sendMsg(){let inp=document.getElementById('chatInput'); let t=inp.value.trim(); if(!t) return; let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">${t}</div>`; inp.value=''; inp.focus(); body.scrollTop=body.scrollHeight; setTimeout(()=>{body.innerHTML+=`<div class="msg other">Sawa, nimepokea. Nitakujibu sasa hivi. Unataka nikuletee wapi?</div>`; body.scrollTop=body.scrollHeight;},800);}
+function sendImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">📸 Picha yangu:<br><img src="${r.result}"></div>`; body.scrollTop=body.scrollHeight;}; r.readAsDataURL(f);}
+function videoCall(){alert('📹 Video Call inaunganisha na muuzaji...');}
+function voiceCall(){alert('📞 Voice Call inaunganisha...');}
+function join(){let ph=document.getElementById('phoneInput').value; if(!ph){alert('Weka namba yako kwanza');return} alert('Karibu TinTon! Namba '+ph+' imehifadhiwa.');}
+function setLang(l){ if(l==='en'){document.querySelector('.hero h1').innerHTML='Market & Chat - <span>All In One!</span>';} else {document.querySelector('.hero h1').innerHTML='Soko na Chat - <span>Sehemu Moja!</span>';}}
+// Kama keyboard inafunguka, scroll chini
+if(window.visualViewport){ window.visualViewport.addEventListener('resize', ()=>{ let b=document.getElementById('chatBody'); if(b) b.scrollTop=b.scrollHeight; }); }
+render();
+</script>
+</body>
+                                      </html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TinTon-Chat | Market, Chat & Live Tanzania</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f6f7fb;color:#111}
+header{background:#6a00ff;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:900;font-size:22px} .logo span{color:#ffcc00}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,nav a{border:0;background:#fff;color:#6a00ff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+.hero{background:linear-gradient(135deg,#6a00ff,#ff0066);color:#fff;padding:36px 16px;text-align:center}
+.hero h1{font-size:32px;line-height:1.1} .hero p{margin:14px 0;opacity:.95}
+.btn{background:#ffcc00;color:#000;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
+.section{max-width:1000px;margin:16px auto;padding:0 12px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:14px}
+.ad{background:#fff3cd;border:2px dashed #ffaa00;border-radius:12px;padding:14px;text-align:center;margin:14px 0}
+.ad b{color:#b77900}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.filters input,.filters select,.form input,.form select,.form textarea{padding:11px;border:1px solid #ddd;border-radius:10px;width:100%;font-size:14px}
+.filters input{flex:2;min-width:160px} .filters select{flex:1;min-width:120px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.product{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.product img{width:100%;height:180px;object-fit:cover;background:#eee}
+.product div{padding:12px}
+.price{color:#6a00ff;font-weight:900;font-size:18px}
+.badge{display:inline-block;background:#e8ffe8;color:#0a7a00;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
+.badge.no{background:#ffe8e8;color:#a00}
+.buy{width:100%;margin-top:10px;background:#25D366;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;cursor:pointer}
+.form{display:grid;gap:10px}
+.live-box{background:#111;color:#fff;border-radius:16px;padding:16px;text-align:center}
+.live-dot{color:#ff0000;font-weight:900}
+footer{background:#111;color:#fff;text-align:center;padding:20px;margin-top:20px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">TinTon<span>-Chat</span></div>
+<nav>
+<button onclick="setLang('sw')">Kiswahili</button>
+<button onclick="setLang('en')">English</button>
+<a href="#market">Market</a>
+<a href="#live">Live</a>
+<a href="#post">Post Bidhaa</a>
+</nav>
+</header>
+
+<div class="hero">
+<h1 id="heroTitle">Soko, Chat na Live - Sehemu Moja!</h1>
+<p id="heroSub">Nunua na uuze Tanzania nzima. Chat na muuzaji, angalia Live na ununue papo hapo.</p>
+<input id="phoneInput" placeholder="Weka namba yako ya simu - 07XX XXX XXX" style="padding:13px;border:0;border-radius:30px;width:100%;max-width:320px;margin-bottom:10px">
+<br><button class="btn" onclick="join()">👉 JOIN TINTON - JIUNGE SASA</button>
+<p style="font-size:12px;margin-top:10px">Bure kujiunga • Hakuna usajili mgumu</p>
+</div>
+
+<div class="section">
+<div class="ad">
+<b>📢 TANGAZA BIASHARA YAKO HAPA</b><br>
+Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki<br>
+<button class="btn" style="padding:8px 14px;margin-top:8px" onclick="alert('Wasiliana: 07XX XXX XXX ili kutangaza')">Tangaza Sasa</button>
+<p style="font-size:11px;color:#888;margin-top:6px">Google AdSense Space - Ad will show here after approval</p>
+</div>
+
+<div class="card" id="market">
+<h2>🛍️ TinTon Market</h2>
+<p id="marketSub">Tafuta bidhaa, chuja kwa mkoa na bei.</p>
+<div class="filters">
+<input id="searchInput" placeholder="Tafuta bidhaa... mfano: Simu, Viatu" oninput="render()">
+<select id="catFilter" onchange="render()"><option value="">Aina Zote / All Categories</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
+<select id="locFilter" onchange="render()"><option value="">Mkoa Wote / All Locations</option><option>Dar es Salaam</option><option>Arusha</option><option>Mwanza</option><option>Moshi</option><option>Dodoma</option><option>Mbeya</option></select>
+<select id="delFilter" onchange="render()"><option value="">Delivery Yote</option><option value="Ndiyo">Delivery Ndiyo / Yes</option><option value="Hapana">Delivery Hapana / No</option></select>
+</div>
+<div class="grid" id="productGrid"></div>
+</div>
+
+<div class="ad"><b>📢 AD SPACE - Google AdSense</b><br><span style="font-size:12px">Your AdSense code goes here</span></div>
+
+<div class="card" id="post">
+<h2>➕ Mfanyabiashara - Post Bidhaa Yako</h2>
+<p>Weka bidhaa yako, itaonekana kwenye Market mara moja. Ni bure!</p>
+<form class="form" onsubmit="addProduct(event)">
+<input id="pName" placeholder="Jina la Bidhaa / Product Name * - mfano: iPhone 11" required>
+<input id="pPrice" type="number" placeholder="Bei TSh / Price * - mfano: 450000" required>
+<select id="pCat" required><option value="">Chagua Aina / Category</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
+<input id="pLoc" placeholder="Inapatikana Wapi? / Location * - mfano: Kariakoo, Dar es Salaam" required>
+<select id="pDel"><option value="Ndiyo">Delivery: Ndiyo - Yes</option><option value="Hapana">Delivery: Hapana - No</option></select>
+<input id="pPhone" placeholder="Namba ya WhatsApp - mfano: 0755123456" required>
+<input id="pImg" placeholder="Link ya Picha (hiari) / Photo Link - au acha tupu">
+<textarea id="pDesc" placeholder="Maelezo kidogo..."></textarea>
+<button class="btn" type="submit">Post Bidhaa Sasa →</button>
+</form>
+</div>
+
+<div class="card" id="live">
+<h2>🔴 TinTon Live</h2>
+<div class="live-box">
+<span class="live-dot">● LIVE</span>
+<h3 style="margin:10px 0">Mama Ntilie Live - Vitenge Vipya!</h3>
+<p>Angalia Live, ona bei, nunua papo hapo.</p>
+<div style="background:#333;padding:40px;border-radius:12px;margin:12px 0">▶️ LIVE VIDEO HAPA<br><span style="font-size:12px">Watazamaji: 1,234</span></div>
+<p><b>Bidhaa kwenye Live:</b> Kitenge - TSh 25,000</p>
+<button class="btn" onclick="alert('Umenunua! Muuzaji atakutumia WhatsApp')">🛒 NUNUA SASA - BUY NOW</button>
+<br><br><input placeholder="Andika comment kwenye Live..." style="padding:10px;border-radius:20px;border:0;width:80%"><button style="padding:10px;border:0;border-radius:20px;background:#6a00ff;color:#fff">Tuma</button>
+</div>
+</div>
+
+<div class="card">
+<h2>💬 Chat</h2>
+<p>Baada ya kujiunga, unaweza kuchat na muuzaji yeyote, kuuliza bei, na kukubaliana delivery.</p>
+<button class="btn" onclick="join()">Anza Kuchat</button>
+</div>
+
+</div>
+<footer>© 2026 TinTon-Chat Tanzania • Market • Chat • Live • Made in Tanzania 🇹🇿</footer>
+
+<script>
+let products=[
+{name:"iPhone 11 128GB",price:450000,cat:"Simu / Phones",loc:"Dar es Salaam",del:"Ndiyo",phone:"0755123456",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500",desc:"Mpya, na charger"},
+{name:"Viatu vya Kike - Heels",price:35000,cat:"Viatu / Shoes",loc:"Arusha",del:"Ndiyo",phone:"0755123456",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500",desc:"Size 37-41"},
+{name:"Kitenge Original",price:25000,cat:"Nguo / Clothes",loc:"Moshi",del:"Hapana",phone:"0755123456",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500",desc:"Rangi zote zipo"},
+{name:"Blender - 2L",price:85000,cat:"Electronics",loc:"Mwanza",del:"Ndiyo",phone:"0755123456",img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=500",desc:"Warranty 1 mwaka"}
+];
+function render(){
+let s=document.getElementById('searchInput').value.toLowerCase();
+let c=document.getElementById('catFilter').value;
+let l=document.getElementById('locFilter').value;
+let d=document.getElementById('delFilter').value;
+let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)&&(!d||p.del===d));
+document.getElementById('productGrid').innerHTML=list.map(p=>`
+<div class="product">
+<img src="${p.img}" onerror="this.src='https://via.placeholder.com/400x300?text=TinTon'">
+<div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br>
+<small>📍 ${p.loc} • ${p.cat}</small><br>
+<span class="badge ${p.del==='Ndiyo'?'':'no'}">🚚 Delivery: ${p.del}</span><br>
+<small>${p.desc||''}</small>
+<button class="buy" onclick="window.open('https://wa.me/255${p.phone.substring(1)}?text=Nataka%20${encodeURIComponent(p.name)}','_blank')">💬 Nunua Kupitia WhatsApp</button>
+</div></div>`).join('')||'<p>Hakuna bidhaa iliyopatikana. Jaribu tena.</p>';
+}
+function addProduct(e){
+e.preventDefault();
+let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,del:document.getElementById('pDel').value,phone:document.getElementById('pPhone').value,img:document.getElementById('pImg').value||'https://via.placeholder.com/400x300?text=TinTon',desc:document.getElementById('pDesc').value};
+products.unshift(p);render();alert('Hongera! Bidhaa yako imewekwa kwenye Market!');e.target.reset();
+document.getElementById('market').scrollIntoView({behavior:'smooth'});
+}
+function join(){
+let ph=document.getElementById('phoneInput').value;
+if(!ph){alert('Weka namba yako ya simu kwanza');return}
+alert('Karibu TinTon! Namba '+ph+' imehifadhiwa. Sasa unaweza kuchat na kununua!');
+}
+function setLang(l){
+if(l==='en'){
+document.getElementById('heroTitle').innerText='Market, Chat & Live - All In One!';
+document.getElementById('heroSub').innerText='Buy and sell across Tanzania. Chat with seller, watch Live and buy instantly.';
+}else{
+document.getElementById('heroTitle').innerText='Soko, Chat na Live - Sehemu Moja!';
+document.getElementById('heroSub').innerText='Nunua na uuze Tanzania nzima. Chat na muuzaji, angalia Live na ununue papo hapo.';
+}
+}
+render();
+</script>
+</body>
+  </html>

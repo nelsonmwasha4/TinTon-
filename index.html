@@ -7,49 +7,46 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#000;color:#fff}
-header{background:#000;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #00A651}
+header{background:#000;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:2px solid #00A651}
 .logo{font-weight:900;font-size:22px;line-height:1} .logo span{color:#00C853}
-nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-nav button,nav a{border:0;background:#00A651;color:#fff;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:13px}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button,nav a{border:0;background:#00A651;color:#fff;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:12px}
 nav button.active{background:#FFD700;color:#000}
 .top-banner{background:#FFD700;color:#000;text-align:center;padding:10px;font-weight:900;font-size:14px}
-.hero{background:#00A651;color:#fff;padding:32px 16px;text-align:center}
+.hero{background:#00A651;padding:32px 16px;text-align:center}
 .hero h1{font-size:30px;line-height:1.2} .hero p{margin:14px 0}
 .btn{background:#000;color:#fff;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
 .btn-green{background:#00A651;color:#fff;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
 .btn-yellow{background:#FFD700;color:#000;padding:13px 20px;border-radius:30px;font-weight:900;border:0;cursor:pointer;font-size:15px}
-.section{max-width:1000px;margin:0 auto;padding:12px;background:#000}
+.section{max-width:1000px;margin:0 auto;padding:12px}
 .card{background:#111;border:1px solid #333;border-radius:16px;padding:16px;margin-bottom:14px}
 .advantage{background:#FFD700;color:#000;border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
-.advantage h2{color:#000;font-size:22px} .advantage p{color:#000;margin:8px 0}
 .advantage-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:12px}
 .advantage-grid div{background:#fff;border-radius:12px;padding:12px}
 .advantage-grid b{color:#000;font-size:14px} .advantage-grid p{color:#000;font-size:12px}
 .wallet{background:#00A651;border-radius:16px;padding:18px;text-align:center;margin-bottom:14px}
 .ad{background:#111;border:1px solid #333;border-radius:12px;padding:14px;text-align:center;margin:14px 0}
-.ad b{color:#00FF88}
 .filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 .filters input,.filters select,.form input,.form select,.form textarea{padding:12px;border:0;border-radius:10px;width:100%;font-size:14px;background:#222;color:#fff}
 .filters input{flex:2;min-width:150px} .filters select{flex:1;min-width:120px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .product{background:#1a1a1a;border:1px solid #333;border-radius:16px;overflow:hidden}
-.product img,.product video{width:100%;height:220px;object-fit:cover;background:#222;display:block}
+.product img,.product video{width:100%;height:220px;object-fit:cover;background:#222}
 .product div{padding:12px}
 .price{color:#00FF88;font-weight:900;font-size:18px}
-.badge{display:inline-block;background:#0a3d1f;color:#00FF88;padding:4px 8px;border-radius:20px;font-size:12px;font-weight:700}
 .chat-btn{width:100%;margin-top:10px;background:#00A651;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
 .buy2{width:100%;margin-top:8px;background:#FFD700;color:#000;border:0;padding:12px;border-radius:10px;font-weight:800;cursor:pointer}
 .form{display:grid;gap:10px}
 .upload-box{border:2px dashed #00A651;border-radius:12px;padding:16px;text-align:center;background:#0a2a16;cursor:pointer}
-.upload-box img,.upload-box video{max-width:100%;max-height:180px;border-radius:10px;margin-top:10px;display:none}
+.upload-box img,.upload-box video{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px;display:none}
 .video-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .video-btns label{background:#00A651;color:#fff;padding:14px;border-radius:12px;text-align:center;font-weight:800;cursor:pointer;font-size:14px}
 .video-btns label:nth-child(2){background:#FFD700;color:#000}
-footer{background:#000;text-align:center;padding:20px;border-top:2px solid #00A651}
+footer{text-align:center;padding:20px;border-top:2px solid #00A651}
 .chat-modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:200;flex-direction:column;height:100dvh}
 .chat-header{background:#00A651;padding:12px;display:flex;align-items:center;gap:8px}
 .chat-header button{border:0;background:#fff;color:#00A651;padding:8px 10px;border-radius:20px;font-weight:800;cursor:pointer}
-.chat-body{flex:1;overflow-y:auto;padding:12px;background:#000;display:flex;flex-direction:column;gap:8px}
+.chat-body{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:82%;padding:10px 12px;border-radius:14px;font-size:14px;color:#000}
 .msg.me{background:#DCF8C6;align-self:flex-end} .msg.other{background:#fff;align-self:flex-start}
 .msg img,.msg video{max-width:100%;border-radius:10px;margin-top:5px}
@@ -60,119 +57,83 @@ footer{background:#000;text-align:center;padding:20px;border-top:2px solid #00A6
 </head>
 <body>
 <header><div class="logo">TinTon-<br><span>Chat</span></div>
-<nav>
-<button id="btnSw" class="active" onclick="setLang('sw')">Kiswahili</button>
-<button id="btnEn" onclick="setLang('en')">English</button>
-<a href="#market" id="navMarket">Market</a>
-<a href="#post" id="navPost">Post Bidhaa</a>
-</nav></header>
-
+<nav><button id="btnSw" class="active" onclick="setLang('sw')">Kiswahili</button><button id="btnEn" onclick="setLang('en')">English</button><a href="#market" id="navMarket">Market</a><a href="#post" id="navPost">Post Bidhaa</a></nav></header>
 <div class="top-banner" id="topBanner">🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥</div>
-
 <div class="hero"><h1 id="heroTitle">Soko, Chat na Cashback -<br>Sehemu Moja!</h1><p id="heroSub">Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.</p>
 <input id="phoneInput" placeholder="Weka namba yako - 07XX XXX XXX" style="padding:13px;border-radius:30px;width:100%;max-width:320px;margin-bottom:10px;background:#222;color:#fff;border:0"><br>
 <button class="btn" id="joinBtn" onclick="join()">👉 JOIN TINTON - JIUNGE SASA</button></div>
-
 <div class="section">
-<div class="advantage">
-<h2 id="advTitle">⭐ Kwanini TinTon ni Tofauti?</h2>
-<p id="advSub">Wengine wanakufaidisha wao tu. Sisi tunakufaidi wewe, muuzaji na mnunuaji - wote!</p>
-<div class="advantage-grid">
-<div><b id="adv1T">🆓 POST BURE</b><p id="adv1P">Post bidhaa zako bure kabisa. Hakuna malipo ya kuanza.</p></div>
-<div><b id="adv2T">💰 CASHBACK</b><p id="adv2P">Nunua upate 3% - 5% kurudi kwenye Wallet yako.</p></div>
-<div><b id="adv3T">🎬 VIDEO 160 SEC</b><p id="adv3P">Post video fupi ya sekunde 160 ya bidhaa yako.</p></div>
-</div>
-<button class="btn" style="margin-top:12px" id="advBtn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Anza Kununua Sasa →</button>
-</div>
-
-<div class="wallet">
-<h2 id="walletTitle">💰 TinTon Wallet Yangu</h2>
-<p id="walletSub">Cashback uliyopata baada ya kununua</p>
-<h1 id="walletBalance" style="font-size:32px;margin:10px 0">TSh 0</h1>
-<p id="walletInfo" style="font-size:13px">Nunua bidhaa yoyote uanze kupata Cashback!</p>
-<button class="btn-yellow" id="withdrawBtn" onclick="withdraw()">Toa Pesa - Gawana 50/50</button>
-<button class="btn" id="useBtn" onclick="alert('Tumia Cashback kununua!')">Tumia Kununua</button>
-</div>
-
-<div class="ad"><b id="adTitle">📢 TANGAZA BIASHARA YAKO HAPA - BANNER</b><br><span id="adSub">Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki</span><br><button class="btn-green" style="padding:8px 14px;margin-top:8px" id="adBtn" onclick="openChat('TinTon Admin','Tangaza Biashara')">Tangaza Sasa</button></div>
-
+<div class="advantage"><h2 id="whyTitle">⭐ Kwanini TinTon ni Tofauti?</h2><p id="whySub">Wengine wanakufaidisha wao tu. Sisi tunakufaidi wewe, muuzaji na mnunuaji - wote!</p>
+<div class="advantage-grid"><div><b id="adv1T">🆓 POST BURE</b><p id="adv1D">Post bidhaa zako bure kabisa.</p></div><div><b id="adv2T">💰 CASHBACK</b><p id="adv2D">Nunua upate 3% - 5% kurudi kwenye Wallet.</p></div><div><b id="adv3T">🎬 VIDEO 160 SEC</b><p id="adv3D">Post video ya sekunde 160 ya bidhaa yako.</p></div></div>
+<button class="btn" style="margin-top:12px" id="startBuyBtn" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">Anza Kununua Sasa →</button></div>
+<div class="wallet"><h2 id="walletTitle">💰 TinTon Wallet Yangu</h2><p id="walletSub">Cashback uliyopata baada ya kununua</p><h1 id="walletBalance" style="font-size:32px;margin:10px 0">TSh 0</h1><p id="walletInfo" style="font-size:13px">Nunua bidhaa yoyote uanze kupata Cashback!</p><button class="btn-yellow" id="withdrawBtn" onclick="withdraw()">Toa Pesa - Gawana 50/50</button><button class="btn" id="useBtn">Tumia Kununua</button></div>
+<div class="ad"><b>📢 TANGAZA BIASHARA YAKO HAPA - BANNER</b><br><span id="adText">Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki</span><br><button class="btn-green" style="padding:8px 14px;margin-top:8px" id="adBtn" onclick="openChat('TinTon Admin','Tangaza Biashara')">Tangaza Sasa</button></div>
 <div class="card" id="market"><h2>🛍️ TinTon <span style="color:#00C853">Market</span></h2>
-<div class="filters">
-<input id="searchInput" placeholder="Tafuta bidhaa... mfano: Sim" oninput="render()">
-<select id="catFilter" onchange="render()"><option value="">Aina Zote</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
-<select id="locFilter" onchange="render()"><option value="">Mkoa Wote</option><option>Dar es Salaam</option><option>Arusha</option><option>Mwanza</option><option>Moshi</option><option>Dodoma</option><option>Mbeya</option></select>
-</div><div class="grid" id="productGrid"></div></div>
-
+<div class="filters"><input id="searchInput" placeholder="Tafuta bidhaa..." oninput="render()"><select id="catFilter" onchange="render()"><option value="">Aina Zote</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select><select id="locFilter" onchange="render()"><option value="">Mkoa Wote</option><option>Dar es Salaam</option><option>Arusha</option><option>Mwanza</option><option>Moshi</option><option>Dodoma</option><option>Mbeya</option></select></div><div class="grid" id="productGrid"></div></div>
 <div class="card" id="post"><h2 id="postTitle">Post Bidhaa Yako - BURE Kabisa!</h2>
 <form class="form" onsubmit="addProduct(event)">
-<input id="pName" placeholder="Jina la Bidhaa * - mfano: iPhone 11" required>
-<input id="pPrice" type="number" placeholder="Bei TSh * - mfano: 450000" required>
+<input id="pName" placeholder="Jina la Bidhaa *" required><input id="pPrice" type="number" placeholder="Bei TSh *" required>
 <select id="pCat" required><option value="">Chagua Aina</option><option>Simu / Phones</option><option>Nguo / Clothes</option><option>Viatu / Shoes</option><option>Urembo / Beauty</option><option>Chakula / Food</option><option>Electronics</option></select>
-<input id="pLoc" placeholder="Inapatikana Wapi? * - mfano: Kariakoo, Dar" required>
-<input id="pPhone" placeholder="Namba ya Simu - 0755123456" required>
-<label class="upload-box">📸 <b id="picLabel">BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY</b><br>
-<input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewImage(event)">
-<img id="previewImg"></label>
+<input id="pLoc" placeholder="Inapatikana Wapi? *" required><input id="pPhone" placeholder="Namba ya Simu - 0755123456" required>
+<label class="upload-box">📸 <b id="picLabel">BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY</b><br><input type="file" id="pFile" accept="image/*" style="display:none" onchange="previewImage(event)"><img id="previewImg"></label>
 
-<!-- VIDEO 160 SEC -->
-<p style="font-weight:900;margin-top:6px" id="videoTitle">🎬 VIDEO YA BIDHAA - Sekunde 160 Mwisho (Si Lazima)</p>
-<div class="video-btns">
-<label>🖼️ GALLERY VIDEO<input type="file" id="videoGallery" accept="video/*" style="display:none" onchange="handleVideo(event)"></label>
-<label>📹 CAMERA VIDEO<input type="file" id="videoCamera" accept="video/*" capture="environment" style="display:none" onchange="handleVideo(event)"></label>
+<!-- VIDEO SEKUNDE 160 -->
+<div style="border:2px dashed #FFD700;border-radius:12px;padding:16px;background:#2a2200;text-align:center">
+<b id="videoTitle">🎬 VIDEO YA BIDHAA - Sekunde 160 Mwisho (Si Lazima)</b><br><small id="videoSub">Chagua kutoka Gallery au Piga na Camera. Lazima iwe sekunde 160 au chini.</small><br><br>
+<div class="video-btns"><label>🖼️ GALLERY VIDEO<input type="file" id="pVideoGallery" accept="video/*" style="display:none" onchange="handleVideo(event)"></label><label>📹 CAMERA VIDEO<input type="file" id="pVideoCam" accept="video/*" capture="user" style="display:none" onchange="handleVideo(event)"></label></div>
+<video id="previewVideo" controls playsinline style="display:none;max-width:100%;margin-top:10px"></video><div id="videoInfo" style="font-size:13px;margin-top:8px;color:#FFD700"></div>
 </div>
-<p id="videoInfo" style="font-size:12px;color:#FFD700">Chagua video kutoka Gallery au piga na Camera. Lazima iwe sekunde 160 au chini.</p>
-<video id="previewVideo" controls playsinline muted></video>
-
 <textarea id="pDesc" placeholder="Maelezo kidogo..."></textarea>
 <button class="btn-green" type="submit" id="postBtn">Post Bidhaa Sasa - BURE →</button>
 </form></div>
 </div>
 <footer>© 2026 TinTon-Chat Tanzania • Post BURE • Nunua Upate Cashback 🇹🇿</footer>
-
-<div class="chat-modal" id="chatModal">
-<div class="chat-header">
-<button onclick="closeChat()">← Rudi</button>
-<img id="chatAvatar" src="https://via.placeholder.com/40" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
-<div style="flex:1"><b>💬 TinTon Chat</b><br><small id="chatName">Muuzaji</small><br><small id="chatProduct">Bidhaa</small></div>
-<button onclick="videoCall()">📹 Video</button>
-<button onclick="voiceCall()">📞 Voice</button>
-</div>
-<div class="chat-body" id="chatBody"></div>
-<div class="chat-input">
-<label style="cursor:pointer;font-size:24px">📸<input type="file" accept="image/*" style="display:none" onchange="sendImage(event)"></label>
-<label style="cursor:pointer;font-size:22px">🎬<input type="file" accept="video/*" style="display:none" onchange="sendChatVideo(event)"></label>
-<input type="text" id="chatInput" placeholder="Andika ujumbe..." onkeypress="if(event.key==='Enter') sendMsg()">
-<button onclick="sendMsg()">➤</button>
-</div>
-</div>
+<div class="chat-modal" id="chatModal"><div class="chat-header"><button onclick="closeChat()">← Rudi</button><img id="chatAvatar" src="https://via.placeholder.com/40" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>💬 TinTon Chat</b><br><small id="chatName">Muuzaji</small><br><small id="chatProduct">Bidhaa</small></div><button onclick="videoCall()">📹 Video</button><button onclick="voiceCall()">📞 Voice</button></div><div class="chat-body" id="chatBody"></div><div class="chat-input"><label style="cursor:pointer;font-size:24px">📸<input type="file" accept="image/*" style="display:none" onchange="sendImage(event)"></label><label style="cursor:pointer;font-size:22px">🎬<input type="file" accept="video/*" style="display:none" onchange="sendVideoChat(event)"></label><input type="text" id="chatInput" placeholder="Andika ujumbe..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">➤</button></div></div>
 
 <script>
 let tempImg="https://via.placeholder.com/400x300?text=TinTon";
-let tempVideo="";
-let wallet=0;
-let curLang='sw';
+let tempVideo=""; let wallet=0; let currentLang='sw';
+let MAX_VIDEO = 160; // <-- SEKUNDE 160 MWISHO
 let products=[
 {name:"iPhone 11 128GB",price:450000,cat:"Simu / Phones",loc:"Dar es Salaam",phone:"0755123456",img:"https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=500",video:"",desc:"Mpya, na charger"},
 {name:"Viatu vya Kike - Heels",price:35000,cat:"Viatu / Shoes",loc:"Arusha",phone:"0755123456",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500",video:"",desc:"Size 37-41"},
 {name:"Kitenge Original",price:25000,cat:"Nguo / Clothes",loc:"Moshi",phone:"0755123456",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500",video:"",desc:"Rangi zote zipo"}
 ];
 const LANG={
-sw:{heroTitle:"Soko, Chat na Cashback -<br>Sehemu Moja!",heroSub:"Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.",joinBtn:"👉 JOIN TINTON - JIUNGE SASA",advTitle:"⭐ Kwanini TinTon ni Tofauti?",advSub:"Wengine wanakufaidisha wao tu. Sisi tunakufaidi wewe, muuzaji na mnunuaji - wote!",adv1T:"🆓 POST BURE",adv1P:"Post bidhaa zako bure kabisa. Hakuna malipo ya kuanza.",adv2T:"💰 CASHBACK",adv2P:"Nunua upate 3% - 5% kurudi kwenye Wallet yako.",adv3T:"🎬 VIDEO 160 SEC",adv3P:"Post video fupi ya sekunde 160 ya bidhaa yako.",advBtn:"Anza Kununua Sasa →",walletTitle:"💰 TinTon Wallet Yangu",walletSub:"Cashback uliyopata baada ya kununua",withdrawBtn:"Toa Pesa - Gawio la asilimia 50/50",useBtn:"Tumia Kununua",adTitle:"📢 TANGAZA BIASHARA YAKO HAPA - BANNER",adSub:"Watu 10,000+ wanaona kila siku • TSh 10,000 / Wiki",adBtn:"Tangaza Sasa",postTitle:"Post Bidhaa Yako - BURE Kabisa!",picLabel:"BONJEZA HAPA KUCHAGUA PICHA KUTOKA GALLERY",videoTitle:"🎬 VIDEO YA BIDHAA - Sekunde 160 Mwisho (Si Lazima)",videoInfo:"Chagua video kutoka Gallery au piga na Camera. Lazima iwe sekunde 160 au chini.",postBtn:"Post Bidhaa Sasa - BURE →",navMarket:"Market",navPost:"Post Bidhaa",topBanner:"🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥"},
-en:{heroTitle:"Market, Chat & Cashback -<br>All In One!",heroSub:"Buy and sell across Tanzania. Chat with seller inside TinTon and get money back after buying.",joinBtn:"👉 JOIN TINTON - JOIN NOW",advTitle:"⭐ Why Is TinTon Different?",advSub:"Others benefit themselves only. We benefit you, seller and buyer - all!",adv1T:"🆓 FREE POST",adv1P:"Post your products totally free. No starting fee.",adv2T:"💰 CASHBACK",adv2P:"Buy and get 3% - 5% back to your Wallet.",adv3T:"🎬 Video 160 SEC",adv3P:"Post short 160 sec video of your product.",advBtn:"Start Buying Now →",walletTitle:"💰 My TinTon Wallet",walletSub:"Cashback you got after buying",withdrawBtn:"Withdraw - Share 50/50",useBtn:"Use To Buy -Share 50/50",adTitle:"📢 ADVERTISE YOUR BUSINESS HERE - BANNER",adSub:"10,000+ people see daily • TSh 10,000 / Week",adBtn:"Advertise Now",postTitle:"Post Your Product - Totally FREE!",picLabel:"CLICK HERE TO CHOOSE PHOTO FROM GALLERY",videoTitle:"🎬 PRODUCT VIDEO - Max 160 Seconds (Optional)",videoInfo:"Choose video from Gallery or record with Camera. Must be 20 seconds or less.",postBtn:"Post Product Now - FREE →",navMarket:"Market",navPost:"Post Product",topBanner:"🔥 FREE POST • BUY & GET CASHBACK • CHAT INSIDE TINTON 🔥"}
+sw:{heroTitle:"Soko, Chat na Cashback -<br>Sehemu Moja!",heroSub:"Nunua na uuze Tanzania nzima. Chat na muuzaji ndani ya TinTon na upate pesa baada ya kununua.",join:"👉 JOIN TINTON - JIUNGE SASA",whyTitle:"⭐ Kwanini TinTon ni Tofauti?",whySub:"Wengine wanakufaidisha wao tu. Sisi tunakufaidi wewe, muuzaji na mnunuaji - wote!",adv1T:"🆓 POST BURE",adv1D:"Post bidhaa zako bure kabisa.",adv2T:"💰 CASHBACK",adv2D:"Nunua upate 3% - 5% kurudi kwenye Wallet.",adv3T:"🎬 VIDEO 160 SEC",adv3D:"Post video ya sekunde 160 ya bidhaa yako.",startBuy:"Anza Kununua Sasa →",walletTitle:"💰 TinTon Wallet Yangu",walletSub:"Cashback uliyopata baada ya kununua",withdraw:"Toa Pesa - Gawana 50/50",use:"Tumia Kununua",postTitle:"Post Bidhaa Yako - BURE Kabisa!",videoTitle:"🎬 VIDEO YA BIDHAA - Sekunde 160 Mwisho (Si Lazima)",videoSub:"Chagua kutoka Gallery au Piga na Camera. Lazima iwe sekunde 160 au chini.",postBtn:"Post Bidhaa Sasa - BURE →",topBanner:"🔥 POST BURE • NUNUA UPATE CASHBACK • CHAT NDANI YA TINTON 🔥",navMarket:"Market",navPost:"Post Bidhaa"},
+en:{heroTitle:"Market, Chat & Cashback -<br>All In One!",heroSub:"Buy and sell across Tanzania. Chat with seller inside TinTon and get money back after buying.",join:"👉 JOIN TINTON - JOIN NOW",whyTitle:"⭐ Why TinTon Is Different?",whySub:"Others benefit themselves only. We benefit you, seller and buyer - all!",adv1T:"🆓 FREE POST",adv1D:"Post your products completely free.",adv2T:"💰 CASHBACK",adv2D:"Buy and get 3% - 5% back to your Wallet.",adv3T:"🎬 VIDEO 160 SEC",adv3D:"Post 160 seconds video of your product.",startBuy:"Start Buying Now →",walletTitle:"💰 My TinTon Wallet",walletSub:"Cashback you got after buying",withdraw:"Withdraw - Split 50/50",use:"Use To Buy",postTitle:"Post Your Product - Completely FREE!",videoTitle:"🎬 PRODUCT VIDEO - Max 160 Seconds (Optional)",videoSub:"Choose from Gallery or Record with Camera. Must be 160 seconds or less.",postBtn:"Post Product Now - FREE →",topBanner:"🔥 FREE POST • BUY GET CASHBACK • CHAT INSIDE TINTON 🔥",navMarket:"Market",navPost:"Post Product"}
 };
-function setLang(l){curLang=l; let d=LANG[l]; for(let k in d){let el=document.getElementById(k); if(el) el.innerHTML=d[k];} document.getElementById('btnSw').classList.toggle('active',l==='sw'); document.getElementById('btnEn').classList.toggle('active',l==='en'); render();}
+function setLang(l){ currentLang=l; let t=LANG[l]; document.getElementById('btnSw').classList.toggle('active',l==='sw'); document.getElementById('btnEn').classList.toggle('active',l==='en'); document.getElementById('heroTitle').innerHTML=t.heroTitle; document.getElementById('heroSub').innerText=t.heroSub; document.getElementById('joinBtn').innerText=t.join; document.getElementById('whyTitle').innerText=t.whyTitle; document.getElementById('whySub').innerText=t.whySub; document.getElementById('adv1T').innerText=t.adv1T; document.getElementById('adv1D').innerText=t.adv1D; document.getElementById('adv2T').innerText=t.adv2T; document.getElementById('adv2D').innerText=t.adv2D; document.getElementById('adv3T').innerText=t.adv3T; document.getElementById('adv3D').innerText=t.adv3D; document.getElementById('startBuyBtn').innerText=t.startBuy; document.getElementById('walletTitle').innerText=t.walletTitle; document.getElementById('walletSub').innerText=t.walletSub; document.getElementById('withdrawBtn').innerText=t.withdraw; document.getElementById('useBtn').innerText=t.use; document.getElementById('postTitle').innerText=t.postTitle; document.getElementById('videoTitle').innerText=t.videoTitle; document.getElementById('videoSub').innerText=t.videoSub; document.getElementById('postBtn').innerText=t.postBtn; document.getElementById('topBanner').innerText=t.topBanner; document.getElementById('navMarket').innerText=t.navMarket; document.getElementById('navPost').innerText=t.navPost; render(); }
 function calcCommission(price){ return price <= 500000 ? Math.round(price*0.03) : Math.round(price*0.05); }
 function previewImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){tempImg=r.result; let im=document.getElementById('previewImg'); im.src=tempImg; im.style.display='block';}; r.readAsDataURL(f);}
-function handleVideo(e){let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let v=document.createElement('video'); v.preload='metadata'; v.onloadedmetadata=function(){ URL.revokeObjectURL(url); let dur=v.duration; if(dur>20.5){ alert(curLang==='sw' ? 'Video ni ndefu! Ni sekunde '+Math.round(dur)+'. Tafadhali chagua video ya sekunde 20 au chini.' : 'Video too long! It is '+Math.round(dur)+' sec. Please choose 20 sec or less.'); e.target.value=''; return; } let r=new FileReader(); r.onload=function(){tempVideo=r.result; let pv=document.getElementById('previewVideo'); pv.src=tempVideo; pv.style.display='block'; document.getElementById('videoInfo').innerText = (curLang==='sw' ? '✅ Video imechaguliwa! Sekunde ' : '✅ Video selected! Seconds ') + Math.round(dur) + ' / 20';}; r.readAsDataURL(f);}; v.src=url;}
-function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)); document.getElementById('productGrid').innerHTML=list.map(p=>{let cb=calcCommission(p.price); let media = p.video ? `<video src="${p.video}" controls playsinline muted loop preload="metadata" onclick="this.play()"></video>` : `<img src="${p.img}">`; return `<div class="product">${media}<div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small>📍 ${p.loc} • ${p.cat}</small><br><span style="color:#FFD700;font-size:12px;font-weight:800">💰 Cashback: TSh ${cb.toLocaleString()}</span><br><small>${p.desc||''}</small><button class="chat-btn" onclick="openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button></div></div>`}).join('')||'<p>Hakuna bidhaa.</p>';}
-function buyNow(name,price){let cb=calcCommission(price); wallet+=cb; document.getElementById('walletBalance').innerText='TSh '+wallet.toLocaleString(); document.getElementById('walletInfo').innerText=(curLang==='sw'?'Umenunua ':'You bought ')+name+' - Cashback TSh '+cb.toLocaleString(); alert((curLang==='sw'?'Hongera! 🎉 Umenunua ':'Congrats! You bought ')+name+'\nCashback TSh '+cb.toLocaleString()); window.scrollTo({top:0,behavior:'smooth'});}
-function withdraw(){ if(wallet<=0){alert(curLang==='sw'?'Bado huna Cashback. Nunua kwanza!':'No Cashback yet. Buy first!');return;} let mine=Math.round(wallet*0.5); alert((curLang==='sw'?'Unatoa TSh ':'You withdraw TSh ')+wallet.toLocaleString()+'\nWewe: '+mine.toLocaleString()+'\nTinTon: '+(wallet-mine).toLocaleString()); wallet=0; document.getElementById('walletBalance').innerText='TSh 0'; }
-function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,phone:document.getElementById('pPhone').value,img:tempImg,video:tempVideo,desc:document.getElementById('pDesc').value}; products.unshift(p); render(); alert(curLang==='sw'?'Hongera! Bidhaa yako imewekwa BURE!':'Congrats! Product posted FREE!'); e.target.reset(); tempVideo=""; document.getElementById('previewImg').style.display='none'; document.getElementById('previewVideo').style.display='none'; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
-function openChat(name,prod,img){document.getElementById('chatModal').style.display='flex'; document.getElementById('chatName').innerText=name; document.getElementById('chatProduct').innerText=prod||''; if(img) document.getElementById('chatAvatar').src=img; let body=document.getElementById('chatBody'); if(body.innerHTML===''){ body.innerHTML=`<div class="msg other">Habari! Karibu TinTon Chat 😊<br>${prod}</div>`; }}
+function handleVideo(e){
+  let f=e.target.files[0]; if(!f) return;
+  let url=URL.createObjectURL(f);
+  let v=document.getElementById('previewVideo'); v.src=url; v.style.display='block';
+  v.onloadedmetadata=function(){
+    let dur=v.duration;
+    if(dur > MAX_VIDEO){
+      alert(currentLang==='sw' ? 'Video ni ndefu! Ni sekunde '+Math.round(dur)+'. Tafadhali chagua video ya sekunde '+MAX_VIDEO+' au chini.' : 'Video too long! It is '+Math.round(dur)+' sec. Please choose video '+MAX_VIDEO+' sec or less.');
+      tempVideo=""; v.src=""; v.style.display='none'; document.getElementById('videoInfo').innerText=''; e.target.value=''; return;
+    }
+    tempVideo=url;
+    document.getElementById('videoInfo').innerText = (currentLang==='sw' ? '✅ Video imekubalika: Sekunde ' : '✅ Video accepted: ') + Math.round(dur) + ' / ' + MAX_VIDEO;
+  };
+}
+function render(){let s=document.getElementById('searchInput').value.toLowerCase(); let c=document.getElementById('catFilter').value; let l=document.getElementById('locFilter').value; let list=products.filter(p=>(!s||p.name.toLowerCase().includes(s))&&(!c||p.cat===c)&&(!l||p.loc===l)); document.getElementById('productGrid').innerHTML=list.map(p=>{let cb=calcCommission(p.price); let media=p.video ? `<video src="${p.video}" controls playsinline loop muted style="height:220px"></video>` : `<img src="${p.img}">`; return `<div class="product">${media}<div><b>${p.name}</b><br><span class="price">TSh ${p.price.toLocaleString()}</span><br><small>📍 ${p.loc} • ${p.cat}</small><br><span style="color:#FFD700;font-size:12px;font-weight:800">💰 Cashback: TSh ${cb.toLocaleString()}</span><br><small>${p.desc||''}</small><button class="chat-btn" onclick="openChat('${p.name}','${p.name} - TSh ${p.price.toLocaleString()}','${p.img}')">💬 Chat na Muuzaji</button><button class="buy2" onclick="buyNow('${p.name}',${p.price})">🛒 NUNUA - Pata Cashback TSh ${cb.toLocaleString()}</button></div></div>`}).join('')||'<p>Hakuna bidhaa.</p>';}
+function buyNow(name,price){let cb=calcCommission(price); wallet+=cb; document.getElementById('walletBalance').innerText='TSh '+wallet.toLocaleString(); alert('Hongera! Cashback TSh '+cb.toLocaleString()+' imeingia Wallet!'); window.scrollTo({top:0,behavior:'smooth'});}
+function withdraw(){ if(wallet<=0){alert('Bado huna Cashback. Nunua kwanza!');return;} let mine=Math.round(wallet*0.5); alert('Unatoa TSh '+wallet.toLocaleString()+'\nWewe: '+mine.toLocaleString()+'\nTinTon: '+(wallet-mine).toLocaleString()); wallet=0; document.getElementById('walletBalance').innerText='TSh 0'; }
+function addProduct(e){e.preventDefault(); let p={name:document.getElementById('pName').value,price:Number(document.getElementById('pPrice').value),cat:document.getElementById('pCat').value,loc:document.getElementById('pLoc').value,phone:document.getElementById('pPhone').value,img:tempImg,video:tempVideo,desc:document.getElementById('pDesc').value}; products.unshift(p); render(); alert('Hongera! Bidhaa yako imewekwa BURE na Video!'); e.target.reset(); document.getElementById('previewImg').style.display='none'; document.getElementById('previewVideo').style.display='none'; tempVideo=""; document.getElementById('market').scrollIntoView({behavior:'smooth'});}
+function openChat(name,prod,img){document.getElementById('chatModal').style.display='flex'; document.getElementById('chatName').innerText=name; document.getElementById('chatProduct').innerText=prod||''; if(img) document.getElementById('chatAvatar').src=img;}
 function closeChat(){document.getElementById('chatModal').style.display='none';}
 function sendMsg(){let inp=document.getElementById('chatInput'); let t=inp.value.trim(); if(!t) return; let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">${t}</div>`; inp.value=''; body.scrollTop=body.scrollHeight;}
 function sendImage(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">📸<br><img src="${r.result}"></div>`; body.scrollTop=body.scrollHeight;}; r.readAsDataURL(f);}
-function sendChatVideo(e){let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f); let v=document.createElement('video'); v.preload='metadata'; v.onloadedmetadata=function(){ if(v.duration>20.5){ alert('Video ndefu! Lazima iwe sekunde 20 au chini.'); return; } let r=new FileReader(); r.onload=function(){let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">🎬 Video (20 sec)<br><video src="${r.result}" controls playsinline style="width:100%"></video></div>`; body.scrollTop=body.scrollHeight;}; r.readAsDataURL(f);}; v.src=url;}
+function sendVideoChat(e){
+  let f=e.target.files[0]; if(!f) return; let url=URL.createObjectURL(f);
+  let v=document.createElement('video'); v.preload='metadata';
+  v.onloadedmetadata=function(){ if(v.duration > MAX_VIDEO){ alert('Video ndefu! Lazima iwe sekunde '+MAX_VIDEO+' au chini.'); return; } let body=document.getElementById('chatBody'); body.innerHTML+=`<div class="msg me">🎬 Video<br><video src="${url}" controls playsinline style="width:100%"></video></div>`; body.scrollTop=body.scrollHeight; };
+  v.src=url;
+}
 function videoCall(){alert('📹 Video Call inaunganisha...');}
 function voiceCall(){alert('📞 Voice Call inaunganisha...');}
 function join(){let ph=document.getElementById('phoneInput').value; if(!ph){alert('Weka namba yako kwanza');return} alert('Karibu TinTon! '+ph);}

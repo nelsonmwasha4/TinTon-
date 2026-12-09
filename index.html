@@ -90,7 +90,7 @@ footer{text-align:center;padding:20px;border-top:2px solid #00A651}
 <footer>© 2026 TinTon-Chat Tanzania • Post BURE • Nunua Upate Cashback 🇹🇿</footer>
 <div class="chat-modal" id="chatModal"><div class="chat-header"><button onclick="closeChat()">← Rudi</button><img id="chatAvatar" src="https://via.placeholder.com/40" style="width:40px;height:40px;border-radius:50%;object-fit:cover"><div style="flex:1"><b>💬 TinTon Chat</b><br><small id="chatName">Muuzaji</small><br><small id="chatProduct">Bidhaa</small></div><button onclick="videoCall()">📹 Video</button><button onclick="voiceCall()">📞 Voice</button></div><div class="chat-body" id="chatBody"></div><div class="chat-input"><label style="cursor:pointer;font-size:24px">📸<input type="file" accept="image/*" style="display:none" onchange="sendImage(event)"></label><label style="cursor:pointer;font-size:22px">🎬<input type="file" accept="video/*" style="display:none" onchange="sendVideoChat(event)"></label><input type="text" id="chatInput" placeholder="Andika ujumbe..." onkeypress="if(event.key==='Enter') sendMsg()"><button onclick="sendMsg()">➤</button></div></div>
 
-<!-- CALL MODAL - VIDEO / VOICE ZA KWELI ZINAZOTUMIA BANDO -->
+<!-- CALL MODAL - VIDEO / VOICE ZA KWELI + COPY ID -->
 <div id="callModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#000;z-index:300;flex-direction:column">
   <div style="background:#00A651;padding:12px;display:flex;justify-content:space-between;align-items:center">
     <b id="callTitle">📹 Video Call - TinTon</b>
@@ -102,7 +102,12 @@ footer{text-align:center;padding:20px;border-top:2px solid #00A651}
     <div id="callStatus" style="position:absolute;top:15px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,0.7);padding:8px 14px;border-radius:20px;font-size:13px">Inaunganisha...</div>
   </div>
   <div style="padding:14px;background:#111;text-align:center">
-    <p style="font-size:12px;color:#FFD700">ID Yako ya Kupigiwa: <b id="myPeerId" style="color:#fff">Inatengenezwa...</b></p>
+    <div style="background:#222;padding:12px;border-radius:12px;margin-bottom:8px">
+      <p style="font-size:12px;color:#FFD700">ID Yako ya Kupigiwa:</p>
+      <b id="myPeerId" style="color:#fff;font-size:13px;word-break:break-all">Inatengenezwa...</b><br>
+      <button onclick="copyMyId()" style="background:#00A651;color:#fff;border:0;padding:10px 16px;border-radius:20px;font-weight:800;margin-top:8px">📋 Copy ID</button>
+      <button onclick="sendIdToChat()" style="background:#FFD700;color:#000;border:0;padding:10px 16px;border-radius:20px;font-weight:800;margin-top:8px">💬 Tuma ID kwenye Chat</button>
+    </div>
     <input id="peerIdToCall" placeholder="Weka ID ya mwenzako hapa" style="padding:12px;border-radius:20px;border:0;width:100%;max-width:300px;color:#000;margin:8px 0">
     <br><button onclick="startCall('video')" style="background:#00A651;color:#fff;border:0;padding:12px 20px;border-radius:20px;font-weight:800">📹 Piga Video</button>
     <button onclick="startCall('voice')" style="background:#FFD700;color:#000;border:0;padding:12px 20px;border-radius:20px;font-weight:800">📞 Piga Sauti</button>
@@ -155,7 +160,7 @@ function sendVideoChat(e){
 }
 function join(){let ph=document.getElementById('phoneInput').value; if(!ph){alert('Weka namba yako kwanza');return} alert('Karibu TinTon! '+ph);}
 
-// ===== TINTON CALL - INATUMIA BANDO =====
+// ===== TINTON CALL - INATUMIA BANDO + COPY ID =====
 let myPeer = null;
 let currentCall = null;
 let myStream = null;
@@ -213,7 +218,28 @@ function endCall(){
   document.getElementById('remoteVideo').srcObject = null;
   document.getElementById('localVideo').srcObject = null;
 }
+function copyMyId(){
+  let id = document.getElementById('myPeerId').innerText;
+  if(!id || id === 'Inatengenezwa...'){ alert('Subiri ID itengenezwe kwanza'); return; }
+  navigator.clipboard.writeText(id).then(()=>{
+    alert('✅ ID imecopywa! Sasa nenda kwenye Chat, Paste na Mtumie mwenzako');
+  }).catch(()=>{
+    let tmp = document.createElement('input');
+    tmp.value = id; document.body.appendChild(tmp); tmp.select(); document.execCommand('copy'); document.body.removeChild(tmp);
+    alert('✅ ID imecopywa! Sasa Paste kwenye Chat');
+  });
+}
+function sendIdToChat(){
+  let id = document.getElementById('myPeerId').innerText;
+  if(!id || id === 'Inatengenezwa...'){ alert('Subiri ID itengenezwe kwanza'); return; }
+  document.getElementById('callModal').style.display = 'none';
+  document.getElementById('chatModal').style.display = 'flex';
+  let body = document.getElementById('chatBody');
+  body.innerHTML += `<div class="msg me">📹 Hii ni ID yangu ya TinTon Call: <br><b>${id}</b><br><small>Nipigie Video / Voice kwa hii ID</small></div>`;
+  body.scrollTop = body.scrollHeight;
+  alert('✅ ID imetumwa kwenye Chat! Mwenzako aicopy na aiweke kwenye Call');
+}
 render();
 </script>
 </body>
-  </html>
+                                                                                                                                                                                                                                                                                                                               </html>

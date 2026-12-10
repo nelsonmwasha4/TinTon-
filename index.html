@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="sw">
 <head>
-<meta charset="UTF-8">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+  <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXX" crossorigin="anonymous"></script>
@@ -187,6 +189,10 @@ function sendIdToChat(){ let id=document.getElementById('myPeerId').innerText; i
 function saveMissed(sellerId, customerId, product){ let arr=JSON.parse(localStorage.getItem('tinton_missed')||'[]'); arr.push({sellerId, customerId, product, time:new Date().toLocaleString()}); localStorage.setItem('tinton_missed', JSON.stringify(arr)); if(db){ try{ db.ref('missed/'+sellerId).push({customerId, product, time:new Date().toLocaleString()}); }catch(e){} } }
 function checkMissed(){ let arr=JSON.parse(localStorage.getItem('tinton_missed')||'[]'); if(arr.length===0) return; let myId=document.getElementById('myPeerId').innerText; let mine=arr.filter(a=>a.sellerId===myId || true); if(mine.length===0) return; let msg='🔔 ULITAFUTWA NA WATEJA '+mine.length+'!\n\n'; mine.forEach((m,i)=>{ msg+=(i+1)+'. Alitaka: '+m.product+'\n ID yake: '+m.customerId+'\n Muda: '+m.time+'\n\n'; }); msg+='Unataka kumrudia wa kwanza sasa?'; if(confirm(msg)){ document.getElementById('peerIdToCall').value=mine[0].customerId; videoCall(); localStorage.removeItem('tinton_missed'); } }
 render(); updateRewardUI(); updateRewardTimer();
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
 </script>
 </body>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          </html>
